@@ -29,8 +29,8 @@ class MotorConfig:
     offset_max_us: int = 250
 
     # Orientación de los motores según el montaje de referencia.
-    sentido_izq: int = -1
-    sentido_der: int = 1
+    sentido_izq: int = 1
+    sentido_der: int = -1
 
     watchdog_s: float = 0.4
 
@@ -151,10 +151,10 @@ class MotorController:
         self.ruedas(-velocidad, -velocidad)
 
     def izquierda(self, velocidad: int = 30) -> None:
-        self.ruedas(0, velocidad)
+        self.ruedas(-velocidad, velocidad)
 
     def derecha(self, velocidad: int = 30) -> None:
-        self.ruedas(velocidad, 0)
+        self.ruedas(velocidad, -velocidad)
 
     def detener(self) -> None:
         self.ruedas(0, 0)

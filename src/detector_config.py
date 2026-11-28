@@ -45,9 +45,9 @@ class DetectorConfig:
     post_impact_grace_sec: float = 0.8       # Tolerancia ante oclusión/ruido de MediaPipe en el suelo
 
     # 6. Parámetros de Cámara y Guiado del Robot
-    camera_hfov_deg: float = 60.0            # Campo de visión horizontal nominal (calibrar por cámara)
-    assumed_person_height_m: float = 1.65    # Altura antropométrica promedio, para estimar distancia
-
+    camera_hfov_deg: float = 54.19            # Campo de visión horizontal nominal (cámara WEBCAM LINKON)
+    assumed_torso_height_m: float = 0.60     # Altura promedio hombros-cadera (50 cm)
+    
     def __post_init__(self) -> None:
         if not (0.0 < self.height_collapse_ratio < self.seated_height_ratio_max < 1.0):
             raise ValueError(
@@ -59,5 +59,5 @@ class DetectorConfig:
             raise ValueError("smoothing_alpha debe estar en (0, 1]")
         if self.ambiguous_timeout_sec <= 0.0:
             raise ValueError("ambiguous_timeout_sec debe ser positivo")
-        if self.assumed_person_height_m <= 0.0:
-            raise ValueError("assumed_person_height_m debe ser positivo")
+        if getattr(self, 'assumed_torso_height_m', 0.60) <= 0.0:
+            raise ValueError("assumed_torso_height_m debe ser positivo")

@@ -351,7 +351,7 @@ class FallDetector:
     # ------------------------------------------------------------------ #
     def _navigation_telemetry(
         self, centroid_x: float, centroid_y: float, is_valid: bool,
-        bbox_height_px: float, is_standing: bool, frame_w: int, frame_h: int,
+        torso_height_px: float, frame_w: int, frame_h: int,
     ) -> NavigationTelemetry:
         if not is_valid:
             return NavigationTelemetry(
@@ -362,21 +362,14 @@ class FallDetector:
             )
 
         target_px = (int(centroid_x * frame_w), int(centroid_y * frame_h))
-
-        # Proyección pinhole real: foco en píxeles derivado del HFOV de la cámara,
-        # en vez de escalar linealmente el error normalizado por el HFOV completo
-        # (esa aproximación diverge de la tangente real hacia los bordes del cuadro).
         focal_px = frame_w / (2.0 * math.tan(math.radians(self.cfg.camera_hfov_deg / 2.0)))
         pixel_offset_x = target_px[0] - (frame_w / 2.0)
         bearing_deg = math.degrees(math.atan2(pixel_offset_x, focal_px))
         smoothed_bearing = self.ema_bearing.update(bearing_deg)
 
-        # La distancia por altura de bbox solo es válida con la persona de pie: en
-        # el suelo la bbox deja de representar la altura corporal real. En esos
-        # casos se conserva la última muestra válida en vez de emitir un valor
-        # físicamente absurdo.
-        if is_standing and bbox_height_px > 1.0:
-            raw_distance_m = (self.cfg.assumed_person_height_m * focal_px) / bbox_height_px
+        # Distancia basada en el torso: válida incluso si la persona está sentada
+        if torso_height_px > 10.0:
+            raw_distance_m = (self.cfg.assumed_torso_height_m * focal_px) / torso_height_px
             smoothed_distance = self.ema_distance.update(raw_distance_m)
         else:
             smoothed_distance = self.ema_distance.value if self.ema_distance.value is not None else 0.0
@@ -397,7 +390,7 @@ class FallDetector:
         if not landmarks:
             held_angle = self.ema_torso_angle.value if self.ema_torso_angle.value is not None else 90.0
             held_ratio = self.ema_aspect_ratio.value if self.ema_aspect_ratio.value is not None else 0.0
-            empty_nav = self._navigation_telemetry(math.nan, math.nan, False, 0.0, False, frame_w, frame_h)
+            empty_nav = self._navigation_telemetry(math.nan, math.nan, False, 0.0, frame_w, frame_h)
             return held_angle, held_ratio, Posture.AMBIGUOUS, empty_nav
 
         lms = landmarks.landmark
@@ -427,8 +420,14 @@ class FallDetector:
             )
 
         posture = self._classify_posture(effective_angle, effective_ratio, bbox_h_px, is_standing)
+        
+        # Calcular altura del torso en píxeles (distancia Y entre hombros y caderas)
+        sh_y = (ls.y + rs.y) / 2.0
+        hip_y = (lh.y + rh.y) / 2.0
+        torso_height_px = abs(sh_y - hip_y) * frame_h
+        
         telemetry = self._navigation_telemetry(
-            centroid_x, centroid_y, geometry_valid, bbox_h_px, is_standing, frame_w, frame_h
+            centroid_x, centroid_y, geometry_valid, torso_height_px, frame_w, frame_h
         )
 
         return effective_angle, effective_ratio, posture, telemetry

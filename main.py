@@ -71,7 +71,12 @@ def draw_punpayut_landmarks(
     return frame
 
 
-def draw_hud_and_telemetry(frame: np.ndarray, result, fps: float, confirm_sec: float) -> np.ndarray:
+def draw_hud_and_telemetry(
+    frame: np.ndarray, result, fps: float, confirm_sec: float,
+    emergencia_voz_activa: bool = False,
+    emergencia_caida_activa: bool = False,
+    recuperacion_solicitada: bool = False,
+) -> np.ndarray:
     """
     Superpone sobre el frame el estado del detector y la telemetría visual.
 
@@ -88,9 +93,19 @@ def draw_hud_and_telemetry(frame: np.ndarray, result, fps: float, confirm_sec: f
     if result.state == FallState.CAIDA_CONFIRMADA:
         status_color = (0, 0, 255)
         status_txt = "ESTADO: CAIDA CONFIRMADA"
+
+    elif emergencia_voz_activa:
+        status_color = (0, 0, 255)
+        status_txt = "ESTADO: EMERGENCIA POR VOZ"
+
+    elif emergencia_caida_activa:
+        status_color = (0, 0, 255)
+        status_txt = "ESTADO: ALERTA DE CAIDA ACTIVA"
+
     elif result.state == FallState.CONFIRMANDO:
         status_color = (0, 165, 255)
         status_txt = f"ESTADO: CONFIRMANDO SUELO ({result.time_in_fall:.1f}s / {confirm_sec:.1f}s)"
+
     else:
         status_color = (50, 220, 100)
         status_txt = "ESTADO: NORMAL"
@@ -133,13 +148,27 @@ def draw_hud_and_telemetry(frame: np.ndarray, result, fps: float, confirm_sec: f
         )
         cv2.putText(frame, cmd_txt, (15, h - 12), cv2.FONT_HERSHEY_SIMPLEX, 0.48, (255, 255, 0), 1, cv2.LINE_AA)
 
-    if result.state == FallState.CAIDA_CONFIRMADA:
+    if (
+        result.state == FallState.CAIDA_CONFIRMADA
+        or emergencia_voz_activa or emergencia_caida_activa
+    ):
         banner_h = 40
         banner_y = h - 85
+
         cv2.rectangle(frame, (10, banner_y), (w - 10, banner_y + banner_h), (0, 0, 220), -1)
         cv2.rectangle(frame, (10, banner_y), (w - 10, banner_y + banner_h), (255, 255, 255), 2)
-        cv2.putText(frame, "ALERTA: NOTIFICACION DE AUXILIO DESPACHADA", (25, banner_y + 26),
-                    cv2.FONT_HERSHEY_SIMPLEX, 0.60, (255, 255, 255), 2, cv2.LINE_AA)
+
+        banner_txt = (
+            "ALERTA ACTIVA: ESPERANDO RECUPERACION"
+            if recuperacion_solicitada
+            else "ALERTA ACTIVA: ESPERANDO CANCELACION"
+        )
+
+        cv2.putText(
+            frame, banner_txt, (25, banner_y + 26),
+            cv2.FONT_HERSHEY_SIMPLEX, 0.60,
+            (255, 255, 255), 2, cv2.LINE_AA
+        )
 
     return frame
 
@@ -220,6 +249,10 @@ def run_pipeline(
     control = SeguimientoFrontal() if navegacion else None
     armado = False
     emergencia_voz_activa = False
+    emergencia_caida_activa = False
+    rearmar_tras_emergencia = False
+    recuperacion_solicitada = False
+    alerta_encolada = False
     orden_actual = "DETENER"
     ultimo_envio = 0.0
     velocidad_giro_cmd = NIVEL_A_COMANDO[velocidad]
@@ -325,72 +358,144 @@ def run_pipeline(
             prev_time = now
 
             # 1. Voz (se mantiene en hilo secundario).
-            voice_cmd = voice_mgr.get_next_command() if voice_mgr is not None else None
+            evento = voice_mgr.get_next_event() if voice_mgr is not None else None
+            voice_cmd, voice_text = evento if evento is not None else (None, "")
+
             if voice_cmd == VoiceCommand.CANCELAR:
-                print("[VOZ] Cancelacion / detente recibido. Navegacion en pausa.")
-                if (
-                    alert_mgr is not None and result is not None
-                    and result.state in (FallState.CONFIRMANDO, FallState.CAIDA_CONFIRMADA)
-                ):
-                    msg_cancel = (
-                        "✅ *ALERTA CANCELADA*\n"
-                        "El usuario ha confirmado por voz que se encuentra bien.\n"
-                        "No se requiere asistencia."
-                    )
-                    alert_mgr._executor.submit(
-                        alert_mgr._send_telegram_worker, msg_cancel, None,
-                    )
-                detector.reset()
-                emergencia_voz_activa = False
+                frase = VoiceManager._normalize_text(voice_text)
+
+                if "detente" in frase:
+                    # Orden de parada, no una confirmacion de recuperacion.
+                    armado = False
+                    rearmar_tras_emergencia = False
+                    recuperacion_solicitada = False
+
+                    if control is not None:
+                        control.reiniciar()
+
+                    if motor is not None:
+                        motor.detener()
+                        orden_actual = "DETENER"
+
+                    print("[VOZ] Detente: navegacion en PAUSA.")
+
+                elif frase not in {
+                    VoiceManager._normalize_text(kw)
+                    for kw in VoiceManager.KEYWORDS_CANCELACION
+                    if kw != "detente"
+                }:
+                    print(f"[VOZ] Cancelacion no explicita ignorada: {voice_text!r}")
+
+                elif emergencia_voz_activa or emergencia_caida_activa:
+                    recuperacion_solicitada = True
+
+                    print("[VOZ] Cancelacion recibida; esperando recuperacion visual.")
+
+            elif voice_cmd == VoiceCommand.EMERGENCIA:
+                if not (emergencia_voz_activa or emergencia_caida_activa):
+                    rearmar_tras_emergencia = armado
+
+                emergencia_voz_activa = True
+                recuperacion_solicitada = False
                 armado = False
+
+                print(f"[VOZ] EMERGENCIA: {voice_text!r}. Deteniendo navegacion.")
+
                 if control is not None:
                     control.reiniciar()
+
                 if motor is not None:
                     motor.detener()
                     orden_actual = "DETENER"
 
-            elif voice_cmd == VoiceCommand.EMERGENCIA:
-                print("[VOZ] EMERGENCIA: deteniendo navegacion.")
-                emergencia_voz_activa = True
-                armado = False
-                if control is not None:
-                    control.reiniciar()
-                if motor is not None:
-                    motor.detener()
-                    orden_actual = "DETENER"
                 if alert_mgr is not None:
-                    alert_mgr.trigger_fall_alert(
+                    alerta_encolada = alert_mgr.trigger_fall_alert(
                         frame_bgr=frame,
                         fall_confidence=1.0,
                         torso_angle=0.0,
                         time_in_fall=0.0,
                         emergency_by_voice=True,
-                    )
+                        voice_text=voice_text,
+                    ) or alerta_encolada
+
                 else:
                     print("[PRUEBA] Telegram desactivado: alerta de voz no enviada.")
 
             # 2. Una unica inferencia por frame compartida con navegacion.
+            estado_anterior = result.state if result is not None else None
             result = detector.process_frame(frame, current_timestamp=now)
-            annotated = draw_punpayut_landmarks(frame.copy(), result.pose_landmarks)
-            display_frame = draw_hud_and_telemetry(
-                annotated, result, fps, detector.cfg.confirmation_time_sec,
-            )
 
-            # 3. Caida: parada inmediata y alerta original de Telegram.
+            # 3. Enclavar la emergencia visual hasta cancelacion y recuperacion.
             if result.state == FallState.CAIDA_CONFIRMADA:
-                if armado:
+                if not (emergencia_voz_activa or emergencia_caida_activa):
+                    rearmar_tras_emergencia = armado
+
+                if estado_anterior != FallState.CAIDA_CONFIRMADA:
+                    recuperacion_solicitada = False
                     print("[VISION] Caida confirmada: desarmando locomocion.")
-                armado = False  # No se rearma sola luego de una caida real.
+
+                emergencia_caida_activa = True
+                armado = False
+
                 if motor is not None:
                     motor.detener()
                     orden_actual = "DETENER"
-                if alert_mgr is not None:
-                    alert_mgr.trigger_fall_alert(
-                        frame_bgr=display_frame,
-                        fall_confidence=result.fall_confidence,
-                        torso_angle=result.torso_angle,
-                        time_in_fall=result.time_in_fall,
+
+            # Recuperacion de una emergencia mediante cancelacion por voz.
+            if recuperacion_solicitada and (
+                result.state == FallState.NORMAL
+                and result.person_detected
+                and result.posture in (Posture.STANDING, Posture.SEATED_STABLE)
+                and not result.raw_fall_detected
+                and result.telemetry.is_target_valid
+                and torso_actual_valido(result, frame.shape[0])
+            ):
+                emergencia_voz_activa = False
+                emergencia_caida_activa = False
+                recuperacion_solicitada = False
+
+                armado = navegacion and rearmar_tras_emergencia
+                rearmar_tras_emergencia = False
+
+                if control is not None:
+                    control.nueva_activacion()
+
+                if alert_mgr is not None and alerta_encolada:
+                    msg_cancel = (
+                        "✅ *ALERTA CANCELADA POR VOZ*\n"
+                        "El usuario emitio un comando de cancelacion y "
+                        "el detector regreso a condiciones normales.\n"
+                        "Se recomienda verificar su estado."
                     )
+
+                    alert_mgr._executor.submit(
+                        alert_mgr._send_telegram_worker, msg_cancel, None,
+                    )
+
+                alerta_encolada = False
+
+                print(f"[VOZ] Emergencia cancelada. Navegacion: {'ACTIVA' if armado else 'PAUSA'}.")
+
+            # Dibujar HUD con el estado general de emergencia.
+            annotated = draw_punpayut_landmarks(
+                frame.copy(), result.pose_landmarks
+            )
+
+            display_frame = draw_hud_and_telemetry(
+                annotated, result, fps, detector.cfg.confirmation_time_sec,
+                emergencia_voz_activa=emergencia_voz_activa,
+                emergencia_caida_activa=emergencia_caida_activa,
+                recuperacion_solicitada=recuperacion_solicitada,
+            )
+
+            # Conservar el despacho visual y su cooldown original.
+            if result.state == FallState.CAIDA_CONFIRMADA and alert_mgr is not None:
+                alerta_encolada = alert_mgr.trigger_fall_alert(
+                    frame_bgr=display_frame,
+                    fall_confidence=result.fall_confidence,
+                    torso_angle=result.torso_angle,
+                    time_in_fall=result.time_in_fall,
+                ) or alerta_encolada
 
             # 4. Seguimiento visual y HC-SR04, solo si esta habilitado.
             if navegacion:
@@ -408,7 +513,9 @@ def run_pipeline(
                 torso_valido = torso_actual_valido(result, frame.shape[0])
                 orden, motivo = control.decidir(
                     ahora=now,
-                    armado=armado and not emergencia_voz_activa,
+                    armado=armado and not (
+                        emergencia_voz_activa or emergencia_caida_activa
+                    ),
                     persona_valida=nav.is_target_valid,
                     angulo=angulo,
                     distancia=distancia,
@@ -480,28 +587,45 @@ def run_pipeline(
                 break
             elif key == ord("r"):
                 detector.reset()
+
                 emergencia_voz_activa = False
+                emergencia_caida_activa = False
+                recuperacion_solicitada = False
+                rearmar_tras_emergencia = False
+                alerta_encolada = False
                 armado = False
+
                 if control is not None:
                     control.reiniciar()
+
                 if motor is not None:
                     motor.detener()
                     orden_actual = "DETENER"
+
                 print("[TECLADO] FSM reseteada; navegacion en PAUSA.")
             elif key == ord("p") and navegacion:
                 armado = False
+                rearmar_tras_emergencia = False
+                recuperacion_solicitada = False
+
                 control.reiniciar()
                 motor.detener()
                 orden_actual = "DETENER"
+
                 print("[TECLADO] Navegacion en PAUSA.")
             elif key == ord("a") and navegacion:
-                if result.state != FallState.NORMAL or emergencia_voz_activa:
+                if (
+                    result.state != FallState.NORMAL
+                    or emergencia_voz_activa or emergencia_caida_activa
+                ):
                     print("[TECLADO] No se puede activar durante caida/emergencia.")
+
                 else:
                     armado = True
                     control.nueva_activacion()
                     motor.detener()
                     orden_actual = "DETENER"
+
                     print("[TECLADO] Navegacion ACTIVADA.")
     finally:
         # El fallo en cualquiera de los subsistemas NO debe dejar el motor activo.

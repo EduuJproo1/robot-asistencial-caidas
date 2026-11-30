@@ -87,7 +87,7 @@ class AlertManager:
             except requests.RequestException as exc:
                 is_last_attempt = attempt == total_attempts
                 suffix = "se agotaron los reintentos." if is_last_attempt else "reintentando..."
-                print(f"⚠️ [AlertManager] Intento {attempt}/{total_attempts} de despacho falló: {exc} — {suffix}")
+                print(f"[AlertManager] Intento {attempt}/{total_attempts} de despacho falló: {exc} — {suffix}")
                 if not is_last_attempt:
                     time.sleep(self.RETRY_BACKOFF_SEC * attempt)
 
@@ -98,6 +98,7 @@ class AlertManager:
         torso_angle: float,
         time_in_fall: float,
         emergency_by_voice: bool = False,
+        voice_text: Optional[str] = None,
     ) -> bool:
         """
         Dispara una alerta de emergencia si transcurrió el tiempo de enfriamiento.
@@ -118,10 +119,14 @@ class AlertManager:
 
         # 2. Estructurar mensaje según el origen de la alerta
         if emergency_by_voice:
+            frase = " ".join((voice_text or "No disponible").split())
+            frase = frase.replace("`", "'").replace(chr(92), "/")[:300]
+
             message = (
                 "🚨 *SOLICITUD DE EMERGENCIA POR VOZ*\n\n"
                 f"📅 *Hora:* `{datetime.now().strftime('%H:%M:%S')}`\n"
                 "🗣️ *El usuario solicitó asistencia mediante un comando de voz.*\n\n"
+                f"🎙️ *Frase reconocida:* `{frase}`\n\n"
                 "⚠️ _Se recomienda verificar su estado._"
             )
         else:
@@ -134,7 +139,7 @@ class AlertManager:
                 "⚠️ _El robot asistencial solicita verificación inmediata._"
             )
 
-        print(f"\n📢 [AlertManager] ¡EMERGENCIA EMITIDA! Evidencia guardada en: {image_filename.name}")
+        print(f"\n[AlertManager] ¡EMERGENCIA EMITIDA! Evidencia guardada en: {image_filename.name}")
 
         # 3. Despachar notificación de forma asíncrona y acotada
         self._executor.submit(self._send_telegram_worker, message, image_filename)

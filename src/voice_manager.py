@@ -41,7 +41,7 @@ class VoiceManager:
         if not self.model_path.exists():
             raise FileNotFoundError(f"Modelo de voz no encontrado en: {self.model_path}")
 
-        self.command_queue: queue.Queue[VoiceCommand] = queue.Queue()
+        self.command_queue: queue.Queue[tuple[VoiceCommand, str]] = queue.Queue()
         self._is_running = False
         self._audio_thread: Optional[threading.Thread] = None
 
@@ -76,19 +76,21 @@ class VoiceManager:
         if self.audio_interface:
             self.audio_interface.terminate()
 
-    def get_next_command(self) -> Optional[VoiceCommand]:
-        """
-        Extrae el siguiente comando pendiente de forma no bloqueante.
-        Retorna None cuando la cola está vacía.
-        """
+    def get_next_event(self) -> Optional[tuple[VoiceCommand, str]]:
+        """Extrae el comando y su transcripcion de forma no bloqueante."""
         try:
             return self.command_queue.get_nowait()
         except queue.Empty:
             return None
 
+    def get_next_command(self) -> Optional[VoiceCommand]:
+        """API original para scripts de prueba que solo necesitan el comando."""
+        event = self.get_next_event()
+        return event[0] if event is not None else None
+
     def _audio_processing_loop(self) -> None:
         """Bucle interno del hilo de reconocimiento acústico."""
-        print(f"🎙️ [VoiceManager] Cargando modelo acústico desde {self.model_path.name}...")
+        print(f"[VoiceManager] Cargando modelo acústico desde {self.model_path.name}...")
         self.model = Model(str(self.model_path))
         samplerate = 16000
         self.recognizer = KaldiRecognizer(self.model, samplerate)
@@ -112,9 +114,9 @@ class VoiceManager:
                 stream_callback=audio_callback
             )
             self.audio_stream.start_stream()
-            print("🎙️ [VoiceManager] Sistema de voz activo y escuchando comandos.")
+            print("[VoiceManager] Sistema de voz activo y escuchando comandos.")
         except Exception as e:
-            print(f"❌ [VoiceManager] Error al abrir el micrófono: {e}")
+            print(f"[VoiceManager] Error al abrir el micrófono: {e}")
             self._is_running = False
             return
 
@@ -146,12 +148,14 @@ class VoiceManager:
             self._normalize_text(kw) in normalized
             for kw in self.KEYWORDS_EMERGENCIA
         ):
-            print(f"\n🗣️ [VoiceManager] Frase: '{text}' -> DISPARA EMERGENCIA")
-            self.command_queue.put(VoiceCommand.EMERGENCIA)
+            print(f"\n[VoiceManager] Frase: '{text}' -> DISPARA EMERGENCIA")
+            self.command_queue.put((VoiceCommand.EMERGENCIA, text))
 
         elif any(
             self._normalize_text(kw) in normalized
             for kw in self.KEYWORDS_CANCELACION
         ):
-            print(f"\n🗣️ [VoiceManager] Frase: '{text}' -> DISPARA CANCELACIÓN")
-            self.command_queue.put(VoiceCommand.CANCELAR)
+            print(f"\n[VoiceManager] Frase: '{text}' -> DISPARA CANCELACIÓN")
+            self.command_queue.put((VoiceCommand.CANCELAR, text))
+        else:
+            print(f"\n[VoiceManager] Frase: '{text}' -> SIN COMANDO ASOCIADO")   

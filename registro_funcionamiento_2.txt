@@ -1,0 +1,102 @@
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1796350571.613366    5571 call_with_core_dump_protection_impl.cc:316] madvise(MADV_NOHUGEPAGE) failed on altstack: Invalid argument [22]
+W0000 00:00:1796350571.613632    5572 call_with_core_dump_protection_impl.cc:316] madvise(MADV_NOHUGEPAGE) failed on altstack: Invalid argument [22]
+W0000 00:00:1796350571.613758    5573 call_with_core_dump_protection_impl.cc:316] madvise(MADV_NOHUGEPAGE) failed on altstack: Invalid argument [22]
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1796350571.707545    5572 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796350571.737018    5573 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+[VoiceManager] Cargando modelo acústico desde vosk-model-es...
+/home/pi/robot_asistencial_tesis/.venv-pi/lib/python3.13/site-packages/gpiozero/input_devices.py:851: PWMSoftwareFallback: For more accurate readings, use the pigpio pin factory.See https://gpiozero.readthedocs.io/en/stable/api_input.html#distancesensor-hc-sr04 for more info
+  warnings.warn(PWMSoftwareFallback(
+
+=================================================================
+PIPELINE ROBOTICO: vision + voz + Telegram + navegacion opcional
+Fuente: 0 | Video: 1280x720
+Vosk: ON | Telegram: ON
+Navegacion: MOTORES REALES | giro=1/4, avance=2/4
+HC-SR04: frontal GPIO23/24 y trasero GPIO20/21, ambos 30/40 cm
+Seguimiento inicia en PAUSA: A activar, P pausar, R reset, Q salir
+=================================================================
+[VoiceManager] Sistema de voz activo y escuchando comandos.
+W0000 00:00:1796350573.621078    6100 call_with_core_dump_protection_impl.cc:316] madvise(MADV_NOHUGEPAGE) failed on altstack: Invalid argument [22]
+qt.qpa.plugin: Could not find the Qt platform plugin "wayland" in "/home/pi/robot_asistencial_tesis/.venv-pi/lib/python3.13/site-packages/cv2/qt/plugins"
+QFontDatabase: Cannot find font directory /home/pi/robot_asistencial_tesis/.venv-pi/lib/python3.13/site-packages/cv2/qt/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+QFontDatabase: Cannot find font directory /home/pi/robot_asistencial_tesis/.venv-pi/lib/python3.13/site-packages/cv2/qt/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+QFontDatabase: Cannot find font directory /home/pi/robot_asistencial_tesis/.venv-pi/lib/python3.13/site-packages/cv2/qt/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+QFontDatabase: Cannot find font directory /home/pi/robot_asistencial_tesis/.venv-pi/lib/python3.13/site-packages/cv2/qt/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+QFontDatabase: Cannot find font directory /home/pi/robot_asistencial_tesis/.venv-pi/lib/python3.13/site-packages/cv2/qt/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+W0000 00:00:1796350574.097013    5572 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+[TECLADO] Navegacion ACTIVADA.
+Ang=8.44° | Dist=3.19m | DistFilt=3.31m | DERECHA | Nueva correccion angular
+Ang=7.19° | Dist=3.17m | DistFilt=3.24m | DETENER | Observando tras giro
+Ang=5.64° | Dist=3.32m | DistFilt=3.24m | ATRAS | Iniciando retroceso: persona demasiado cerca
+Ang=0.16° | Dist=3.75m | DistFilt=3.70m | DETENER | Distancia objetivo alcanzada tras retroceso
+Ang=-3.01° | Dist=3.42m | DistFilt=3.55m | ATRAS | Iniciando retroceso: persona demasiado cerca
+Ang=-2.74° | Dist=3.14m | DistFilt=N/D | DETENER | Distancia no disponible/estable
+Ang=-5.50° | Dist=3.26m | DistFilt=3.22m | ATRAS | Iniciando retroceso: persona demasiado cerca
+Ang=11.57° | Dist=3.36m | DistFilt=3.30m | DERECHA | Nueva correccion angular
+Ang=9.87° | Dist=3.12m | DistFilt=3.23m | DETENER | Observando tras giro
+Ang=7.88° | Dist=3.04m | DistFilt=3.09m | ATRAS | Retroceso continuo: persona demasiado cerca
+
+[VoiceManager] Frase: 'sus' -> SIN COMANDO ASOCIADO
+Ang=1.33° | Dist=3.12m | DistFilt=N/D | DETENER | Distancia no disponible/estable
+Ang=1.31° | Dist=3.24m | DistFilt=3.19m | ATRAS | Iniciando retroceso: persona demasiado cerca
+Ang=2.63° | Dist=3.80m | DistFilt=3.71m | DETENER | Distancia objetivo alcanzada tras retroceso
+Ang=5.73° | Dist=4.05m | DistFilt=3.91m | ADELANTE | Iniciando avance: persona demasiado lejos
+
+[VoiceManager] Frase: 'sus sus' -> SIN COMANDO ASOCIADO
+Ang=-12.69° | Dist=4.04m | DistFilt=4.10m | IZQUIERDA | Nueva correccion angular
+Ang=-14.20° | Dist=3.97m | DistFilt=4.04m | DETENER | Observando tras giro
+Ang=-14.00° | Dist=3.85m | DistFilt=3.90m | IZQUIERDA | Nueva correccion angular
+Ang=-14.00° | Dist=3.85m | DistFilt=N/D | DETENER | Persona u orientacion no valida
+Ang=-7.45° | Dist=4.28m | DistFilt=4.42m | ADELANTE | Iniciando avance: persona demasiado lejos
+Ang=-10.76° | Dist=3.75m | DistFilt=3.74m | IZQUIERDA | Nueva correccion angular
+Ang=-9.49° | Dist=3.81m | DistFilt=3.77m | DETENER | Observando tras giro
+
+[VoiceManager] Frase: 'el' -> SIN COMANDO ASOCIADO
+Ang=-8.37° | Dist=3.79m | DistFilt=3.79m | ADELANTE | Avance continuo: centrado y lejos
+Ang=-9.37° | Dist=3.72m | DistFilt=3.76m | IZQUIERDA | Nueva correccion angular
+Ang=-8.15° | Dist=3.78m | DistFilt=3.77m | DETENER | Observando tras giro
+Ang=-8.06° | Dist=3.74m | DistFilt=3.76m | ADELANTE | Avance continuo: centrado y lejos
+Ang=-10.75° | Dist=3.65m | DistFilt=3.70m | DETENER | Distancia objetivo alcanzada tras avance
+Ang=-11.68° | Dist=3.63m | DistFilt=3.68m | IZQUIERDA | Nueva correccion angular
+Ang=-12.13° | Dist=3.63m | DistFilt=3.65m | DETENER | Observando tras giro
+Ang=-9.77° | Dist=3.56m | DistFilt=3.59m | IZQUIERDA | Nueva correccion angular
+Ang=-2.99° | Dist=3.52m | DistFilt=3.54m | DETENER | Observando tras giro
+Ang=9.99° | Dist=3.66m | DistFilt=3.69m | DERECHA | Nueva correccion angular
+Ang=11.50° | Dist=3.65m | DistFilt=3.66m | DETENER | Observando tras giro
+Ang=14.67° | Dist=3.63m | DistFilt=3.65m | DERECHA | Nueva correccion angular
+Ang=12.19° | Dist=3.64m | DistFilt=3.64m | DETENER | Observando tras giro
+
+[VoiceManager] Frase: 'esto' -> SIN COMANDO ASOCIADO
+Ang=11.39° | Dist=3.80m | DistFilt=3.74m | DERECHA | Nueva correccion angular
+Ang=7.05° | Dist=3.82m | DistFilt=3.78m | DETENER | Observando tras giro
+Ang=5.38° | Dist=4.03m | DistFilt=3.94m | ADELANTE | Iniciando avance: persona demasiado lejos
+Ang=0.36° | Dist=4.08m | DistFilt=4.03m | DETENER | Avance bloqueado: Obstaculo a 29.9 cm
+Ang=-8.70° | Dist=3.47m | DistFilt=3.56m | ATRAS | Iniciando retroceso: persona demasiado cerca
+Ang=-10.06° | Dist=3.35m | DistFilt=3.44m | IZQUIERDA | Nueva correccion angular
+Ang=-11.35° | Dist=3.35m | DistFilt=3.39m | DETENER | Observando tras giro
+Ang=-11.91° | Dist=3.36m | DistFilt=3.36m | IZQUIERDA | Nueva correccion angular
+Ang=-9.59° | Dist=3.41m | DistFilt=3.38m | DETENER | Observando tras giro
+Ang=-9.07° | Dist=3.61m | DistFilt=3.52m | IZQUIERDA | Nueva correccion angular
+Ang=-4.77° | Dist=3.71m | DistFilt=3.60m | DETENER | Observando tras giro
+Ang=6.79° | Dist=3.48m | DistFilt=3.59m | ATRAS | Iniciando retroceso: persona demasiado cerca
+Ang=11.03° | Dist=3.59m | DistFilt=3.54m | DERECHA | Nueva correccion angular
+Ang=12.05° | Dist=3.74m | DistFilt=3.64m | DETENER | Observando tras giro
+Ang=13.23° | Dist=3.70m | DistFilt=3.70m | DERECHA | Nueva correccion angular
+Ang=11.24° | Dist=3.72m | DistFilt=3.70m | DETENER | Observando tras giro
+Ang=9.18° | Dist=3.88m | DistFilt=3.80m | DERECHA | Nueva correccion angular
+Ang=5.13° | Dist=3.89m | DistFilt=3.84m | DETENER | Observando tras giro
+
+[VoiceManager] Frase: 'y' -> SIN COMANDO ASOCIADO
+Ang=1.25° | Dist=3.39m | DistFilt=3.56m | ATRAS | Iniciando retroceso: persona demasiado cerca
+
+[CIERRE] Apagando sistema...
+[CSV] evidences/seguimiento_integrado/integrado_20261203_231611.csv
+[CIERRE] Finalizado.

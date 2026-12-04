@@ -1,0 +1,183 @@
+(.venv-pi) pi@RaspberryPi5:~/robot_asistencial_tesis $ python tests/benchmark_fps_rpi.py
+Benchmark FPS: visión + Vosk, Telegram desactivado
+Presiona Q después de la duración deseada.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1792720500.657465    9305 call_with_core_dump_protection_impl.cc:316] madvise(MADV_NOHUGEPAGE) failed on altstack: Invalid argument [22]
+W0000 00:00:1792720500.659334    9306 call_with_core_dump_protection_impl.cc:316] madvise(MADV_NOHUGEPAGE) failed on altstack: Invalid argument [22]
+W0000 00:00:1792720500.659414    9307 call_with_core_dump_protection_impl.cc:316] madvise(MADV_NOHUGEPAGE) failed on altstack: Invalid argument [22]
+W0000 00:00:1792720500.659502    9308 call_with_core_dump_protection_impl.cc:316] madvise(MADV_NOHUGEPAGE) failed on altstack: Invalid argument [22]
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1792720500.775300    9305 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1792720500.831038    9306 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+🎙️ [VoiceManager] Cargando modelo acústico desde vosk-model-es...
+
+=================================================================
+🚀 PIPELINE ROBÓTICO: Detección Visual + Alertas + Control por Voz
+📹 Origen: Webcam (0)
+🤖 Despacho Telegram: DESACTIVADO
+🎙️ Interacción de Voz: INICIANDO EN SEGUNDO PLANO
+Controles: 'Q' o 'ESC' para salir | 'R' para resetear
+=================================================================
+
+🎙️ [VoiceManager] Sistema de voz activo y escuchando comandos.
+qt.qpa.plugin: Could not find the Qt platform plugin "wayland" in "/home/pi/robot_asistencial_tesis/.venv-pi/lib/python3.13/site-packages/cv2/qt/plugins"
+QFontDatabase: Cannot find font directory /home/pi/robot_asistencial_tesis/.venv-pi/lib/python3.13/site-packages/cv2/qt/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+QFontDatabase: Cannot find font directory /home/pi/robot_asistencial_tesis/.venv-pi/lib/python3.13/site-packages/cv2/qt/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+QFontDatabase: Cannot find font directory /home/pi/robot_asistencial_tesis/.venv-pi/lib/python3.13/site-packages/cv2/qt/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+QFontDatabase: Cannot find font directory /home/pi/robot_asistencial_tesis/.venv-pi/lib/python3.13/site-packages/cv2/qt/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+QFontDatabase: Cannot find font directory /home/pi/robot_asistencial_tesis/.venv-pi/lib/python3.13/site-packages/cv2/qt/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+W0000 00:00:1792720504.289237    9308 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+
+🗣️ [VoiceManager] Frase: 'ya estoy bien' -> DISPARA CANCELACIÓN
+🛑 [Interrupción por Voz] Comando de CANCELACIÓN recibido.
+ 
+Apagando sistema de forma segura...
+
+===== RESULTADOS FPS =====
+Fotogramas registrados: 4029
+Duración medida: 267.02 s
+FPS promedio efectivo: 15.08
+CSV: /home/pi/robot_asistencial_tesis/evidences/benchmark_fps_rpi/fps_20261022_225935.csv
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+(.venv-pi) pi@RaspberryPi5:~/robot_asistencial_tesis $ python tests/benchmark_fps_rpi.py
+Benchmark FPS: visión + Vosk
+Duración: 180 segundos (3 minutos)
+Iniciando...
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1792721890.778105   11015 call_with_core_dump_protection_impl.cc:316] madvise(MADV_NOHUGEPAGE) failed on altstack: Invalid argument [22]
+W0000 00:00:1792721890.778336   11016 call_with_core_dump_protection_impl.cc:316] madvise(MADV_NOHUGEPAGE) failed on altstack: Invalid argument [22]
+W0000 00:00:1792721890.778421   11017 call_with_core_dump_protection_impl.cc:316] madvise(MADV_NOHUGEPAGE) failed on altstack: Invalid argument [22]
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1792721890.870162   11016 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1792721890.870567   11018 call_with_core_dump_protection_impl.cc:316] madvise(MADV_NOHUGEPAGE) failed on altstack: Invalid argument [22]
+W0000 00:00:1792721890.898883   11016 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+🎙️ [VoiceManager] Cargando modelo acústico desde vosk-model-es...
+
+=================================================================
+🚀 PIPELINE ROBÓTICO: Detección Visual + Alertas + Control por Voz
+📹 Origen: Webcam (0)
+🤖 Despacho Telegram: DESACTIVADO
+🎙️ Interacción de Voz: INICIANDO EN SEGUNDO PLANO
+Controles: 'Q' o 'ESC' para salir | 'R' para resetear
+=================================================================
+
+🎙️ [VoiceManager] Sistema de voz activo y escuchando comandos.
+W0000 00:00:1792721892.822961   11016 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+qt.qpa.plugin: Could not find the Qt platform plugin "wayland" in "/home/pi/robot_asistencial_tesis/.venv-pi/lib/python3.13/site-packages/cv2/qt/plugins"
+QFontDatabase: Cannot find font directory /home/pi/robot_asistencial_tesis/.venv-pi/lib/python3.13/site-packages/cv2/qt/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+QFontDatabase: Cannot find font directory /home/pi/robot_asistencial_tesis/.venv-pi/lib/python3.13/site-packages/cv2/qt/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+QFontDatabase: Cannot find font directory /home/pi/robot_asistencial_tesis/.venv-pi/lib/python3.13/site-packages/cv2/qt/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+QFontDatabase: Cannot find font directory /home/pi/robot_asistencial_tesis/.venv-pi/lib/python3.13/site-packages/cv2/qt/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+QFontDatabase: Cannot find font directory /home/pi/robot_asistencial_tesis/.venv-pi/lib/python3.13/site-packages/cv2/qt/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+
+🗣️ [VoiceManager] Frase: 'estoy bien' -> DISPARA CANCELACIÓN
+🛑 [Interrupción por Voz] Comando de CANCELACIÓN recibido.
+
+Apagando sistema de forma segura...
+
+Tiempo límite alcanzado.
+
+===== RESULTADOS FPS =====
+Duración real: 180.001 s
+Muestras registradas: 2764
+FPS promedio HUD: 15.73
+FPS efectivos: 15.36
+CSV guardado en: /home/pi/robot_asistencial_tesis/evidences/benchmark_fps_rpi/fps_20261022_232111.csv
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+(.venv-pi) pi@RaspberryPi5:~/robot_asistencial_tesis $ python tests/benchmark_fps_rpi.py
+Benchmark FPS: visión + Vosk
+Calentamiento: 5 segundos
+Medición: 180 segundos
+Telegram desactivado
+Iniciando pipeline...
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1792722555.942060   11821 call_with_core_dump_protection_impl.cc:316] madvise(MADV_NOHUGEPAGE) failed on altstack: Invalid argument [22]
+W0000 00:00:1792722555.942297   11822 call_with_core_dump_protection_impl.cc:316] madvise(MADV_NOHUGEPAGE) failed on altstack: Invalid argument [22]
+W0000 00:00:1792722555.942384   11823 call_with_core_dump_protection_impl.cc:316] madvise(MADV_NOHUGEPAGE) failed on altstack: Invalid argument [22]
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1792722556.034947   11822 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1792722556.035359   11824 call_with_core_dump_protection_impl.cc:316] madvise(MADV_NOHUGEPAGE) failed on altstack: Invalid argument [22]
+W0000 00:00:1792722556.063331   11822 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+🎙️ [VoiceManager] Cargando modelo acústico desde vosk-model-es...
+
+=================================================================
+🚀 PIPELINE ROBÓTICO: Detección Visual + Alertas + Control por Voz
+📹 Origen: Webcam (0)
+🤖 Despacho Telegram: DESACTIVADO
+🎙️ Interacción de Voz: INICIANDO EN SEGUNDO PLANO
+Controles: 'Q' o 'ESC' para salir | 'R' para resetear
+=================================================================
+
+🎙️ [VoiceManager] Sistema de voz activo y escuchando comandos.
+W0000 00:00:1792722557.980364   11822 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+qt.qpa.plugin: Could not find the Qt platform plugin "wayland" in "/home/pi/robot_asistencial_tesis/.venv-pi/lib/python3.13/site-packages/cv2/qt/plugins"
+QFontDatabase: Cannot find font directory /home/pi/robot_asistencial_tesis/.venv-pi/lib/python3.13/site-packages/cv2/qt/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+QFontDatabase: Cannot find font directory /home/pi/robot_asistencial_tesis/.venv-pi/lib/python3.13/site-packages/cv2/qt/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+QFontDatabase: Cannot find font directory /home/pi/robot_asistencial_tesis/.venv-pi/lib/python3.13/site-packages/cv2/qt/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+QFontDatabase: Cannot find font directory /home/pi/robot_asistencial_tesis/.venv-pi/lib/python3.13/site-packages/cv2/qt/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+QFontDatabase: Cannot find font directory /home/pi/robot_asistencial_tesis/.venv-pi/lib/python3.13/site-packages/cv2/qt/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+
+Calentamiento completado. Iniciando medición de 180 s...
+
+Apagando sistema de forma segura...
+
+Tiempo de medición alcanzado.
+
+===== RESULTADOS FPS =====
+Duración de medición: 180.04 s
+Muestras registradas: 2819
+FPS promedio HUD: 15.73
+FPS efectivos entre muestras: 15.66
+CSV guardado en: /home/pi/robot_asistencial_tesis/evidences/benchmark_fps_rpi/fps_20261022_233221.csv

@@ -1,0 +1,41 @@
+condicion,distancia_m,numero,frase_esperada,accion_esperada,transcripcion_en_vivo,transcripcion_solo_al_cerrar,accion_detectada,frase_exacta_correcta,accion_correcta,primer_resultado_desde_inicio_s,tiempo_procesamiento_vosk_s,duracion_grabacion_s,archivo_audio
+normal,0.5,1,ayuda,EMERGENCIA,ayuda,,EMERGENCIA,1,1,2.598,0.6322,6.334,audios\0_5m\01_ayuda.wav
+normal,0.5,2,emergencia,EMERGENCIA,emergencia,,EMERGENCIA,1,1,3.038,0.7683,6.042,audios\0_5m\02_emergencia.wav
+normal,0.5,3,socorro,EMERGENCIA,socorro,,EMERGENCIA,1,1,3.035,0.6799,6.028,audios\0_5m\03_socorro.wav
+normal,0.5,4,llamar,EMERGENCIA,llamar,,EMERGENCIA,1,1,2.043,0.647,6.041,audios\0_5m\04_llamar.wav
+normal,0.5,5,auxilio,EMERGENCIA,auxilio,,EMERGENCIA,1,1,3.542,0.7083,6.059,audios\0_5m\05_auxilio.wav
+normal,0.5,6,estoy bien,CANCELAR,estoy bien,,CANCELAR,1,1,3.533,0.6985,6.038,audios\0_5m\06_estoy_bien.wav
+normal,0.5,7,falsa alarma,CANCELAR,falsa alarma,,CANCELAR,1,1,4.051,0.678,6.039,audios\0_5m\07_falsa_alarma.wav
+normal,0.5,8,cancelar,CANCELAR,cancelar,,CANCELAR,1,1,2.788,0.7056,6.051,audios\0_5m\08_cancelar.wav
+normal,0.5,9,detente,CANCELAR,detente,,CANCELAR,1,1,3.287,0.6021,6.04,audios\0_5m\09_detente.wav
+normal,0.5,10,me equivoqué,CANCELAR,me equivoqué,,DESCONOCIDO,1,0,3.539,0.6742,6.039,audios\0_5m\10_me_equivoqué.wav
+normal,1,1,ayuda,EMERGENCIA,ayuda,,EMERGENCIA,1,1,3.044,0.6524,6.05,audios\1m\01_ayuda.wav
+normal,1,2,emergencia,EMERGENCIA,la emergencia,,EMERGENCIA,0,1,3.533,0.7023,6.04,audios\1m\02_emergencia.wav
+normal,1,3,socorro,EMERGENCIA,socorro,,EMERGENCIA,1,1,3.776,0.768,6.053,audios\1m\03_socorro.wav
+normal,1,4,llamar,EMERGENCIA,llamar,,EMERGENCIA,1,1,3.042,0.6821,6.048,audios\1m\04_llamar.wav
+normal,1,5,auxilio,EMERGENCIA,auxilio,,EMERGENCIA,1,1,3.535,0.697,6.038,audios\1m\05_auxilio.wav
+normal,1,6,estoy bien,CANCELAR,estoy bien,,CANCELAR,1,1,3.798,0.6657,6.045,audios\1m\06_estoy_bien.wav
+normal,1,7,falsa alarma,CANCELAR,falsa alarma,,CANCELAR,1,1,3.787,0.7804,6.041,audios\1m\07_falsa_alarma.wav
+normal,1,8,cancelar,CANCELAR,cancelar,,CANCELAR,1,1,3.039,0.6483,6.056,audios\1m\08_cancelar.wav
+normal,1,9,detente,CANCELAR,detente,,CANCELAR,1,1,3.533,0.641,6.04,audios\1m\09_detente.wav
+normal,1,10,me equivoqué,CANCELAR,me equivoqué,,DESCONOCIDO,1,0,3.544,0.6811,6.059,audios\1m\10_me_equivoqué.wav
+normal,3,1,ayuda,EMERGENCIA,ayuda,,EMERGENCIA,1,1,3.534,0.6548,6.047,audios\3m\01_ayuda.wav
+normal,3,2,emergencia,EMERGENCIA,emergencia,,EMERGENCIA,1,1,4.279,0.7099,6.045,audios\3m\02_emergencia.wav
+normal,3,3,socorro,EMERGENCIA,socorro,,EMERGENCIA,1,1,4.523,0.7248,6.038,audios\3m\03_socorro.wav
+normal,3,4,llamar,EMERGENCIA,llamar,,EMERGENCIA,1,1,4.043,0.5953,6.034,audios\3m\04_llamar.wav
+normal,3,5,auxilio,EMERGENCIA,auxilio,,EMERGENCIA,1,1,4.285,0.7425,6.042,audios\3m\05_auxilio.wav
+normal,3,6,estoy bien,CANCELAR,estoy bien,,CANCELAR,1,1,4.546,0.788,6.045,audios\3m\06_estoy_bien.wav
+normal,3,7,falsa alarma,CANCELAR,falsa alarma,,CANCELAR,1,1,4.785,0.6923,6.037,audios\3m\07_falsa_alarma.wav
+normal,3,8,cancelar,CANCELAR,cancelar,,CANCELAR,1,1,4.283,0.6186,6.04,audios\3m\08_cancelar.wav
+normal,3,9,detente,CANCELAR,,,DESCONOCIDO,0,0,,0.5911,6.048,audios\3m\09_detente.wav
+normal,3,10,me equivoqué,CANCELAR,me equivoqué,,DESCONOCIDO,1,0,5.288,0.6296,6.044,audios\3m\10_me_equivoqué.wav
+normal,5,1,ayuda,EMERGENCIA,ayuda,,EMERGENCIA,1,1,4.143,0.6418,6.04,audios\5m\01_ayuda.wav
+normal,5,2,emergencia,EMERGENCIA,emergencia,,EMERGENCIA,1,1,5.285,0.6348,6.058,audios\5m\02_emergencia.wav
+normal,5,3,socorro,EMERGENCIA,socorro,,EMERGENCIA,1,1,5.281,0.5403,6.04,audios\5m\03_socorro.wav
+normal,5,4,llamar,EMERGENCIA,llama,,DESCONOCIDO,0,0,4.795,0.6221,6.046,audios\5m\04_llamar.wav
+normal,5,5,auxilio,EMERGENCIA,auxilio,,EMERGENCIA,1,1,5.067,0.6289,6.036,audios\5m\05_auxilio.wav
+normal,5,6,estoy bien,CANCELAR,,,DESCONOCIDO,0,0,,0.5655,6.038,audios\5m\06_estoy_bien.wav
+normal,5,7,falsa alarma,CANCELAR,falsa alarma,,CANCELAR,1,1,5.289,0.6459,6.048,audios\5m\07_falsa_alarma.wav
+normal,5,8,cancelar,CANCELAR,cancelar,,CANCELAR,1,1,5.025,0.5962,6.038,audios\5m\08_cancelar.wav
+normal,5,9,detente,CANCELAR,,,DESCONOCIDO,0,0,,0.6312,6.042,audios\5m\09_detente.wav
+normal,5,10,me equivoqué,CANCELAR,medio,,DESCONOCIDO,0,0,4.797,0.6221,6.047,audios\5m\10_me_equivoqué.wav

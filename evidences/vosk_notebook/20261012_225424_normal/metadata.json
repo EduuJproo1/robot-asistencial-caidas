@@ -1,0 +1,17 @@
+{
+  "fecha": "2026-10-12T22:54:25",
+  "condicion": "normal",
+  "distancias_m": [
+    "0.5",
+    "1",
+    "3",
+    "5"
+  ],
+  "mic_name": "Varios micrÃ³fonos (IntelÂ® Smart",
+  "mic_index": 1,
+  "model_path": "[ruta local omitida para publicación]/models/vosk-model-es",
+  "sample_rate_hz": 16000,
+  "duracion_configurada_s": 6.0,
+  "observaciones": "",
+  "criterio": "Frase exacta normalizada y accion detectada por VoiceManager; solo Result() de AcceptWaveform() cuenta para el exito en vivo."
+}

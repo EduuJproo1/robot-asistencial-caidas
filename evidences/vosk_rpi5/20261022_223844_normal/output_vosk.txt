@@ -1,0 +1,336 @@
+(.venv-pi) pi@RaspberryPi5:~/robot_asistencial_tesis $ python tests/benchmark_vosk.py \
+    --condition normal \
+    --device-index 0 \
+    --duration 6 \
+    --output-dir evidences/vosk_rpi5 \
+    --notes "Raspberry Pi 5 8GB, micrófono USB webcam LINKON"
+ALSA lib pcm_asym.c:105:(_snd_pcm_asym_open) capture slave is not defined
+ALSA lib confmisc.c:1377:(snd_func_refer) Unable to find definition 'cards.0.pcm.front.0:CARD=0'
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5728:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM front
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.rear
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.center_lfe
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.side
+ALSA lib confmisc.c:1377:(snd_func_refer) Unable to find definition 'cards.0.pcm.surround51.0:CARD=0'
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5728:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM surround21
+ALSA lib confmisc.c:1377:(snd_func_refer) Unable to find definition 'cards.0.pcm.surround51.0:CARD=0'
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5728:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM surround21
+ALSA lib confmisc.c:1377:(snd_func_refer) Unable to find definition 'cards.0.pcm.surround40.0:CARD=0'
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5728:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM surround40
+ALSA lib confmisc.c:1377:(snd_func_refer) Unable to find definition 'cards.0.pcm.surround51.0:CARD=0'
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5728:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM surround41
+ALSA lib confmisc.c:1377:(snd_func_refer) Unable to find definition 'cards.0.pcm.surround51.0:CARD=0'
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5728:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM surround50
+ALSA lib confmisc.c:1377:(snd_func_refer) Unable to find definition 'cards.0.pcm.surround51.0:CARD=0'
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5728:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM surround51
+ALSA lib confmisc.c:1377:(snd_func_refer) Unable to find definition 'cards.0.pcm.surround71.0:CARD=0'
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5728:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM surround71
+ALSA lib confmisc.c:1377:(snd_func_refer) Unable to find definition 'cards.0.pcm.iec958.0:CARD=0,AES0=4,AES1=130,AES2=0,AES3=2'
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5728:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM iec958
+ALSA lib confmisc.c:1377:(snd_func_refer) Unable to find definition 'cards.0.pcm.iec958.0:CARD=0,AES0=4,AES1=130,AES2=0,AES3=2'
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5728:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM spdif
+ALSA lib confmisc.c:1377:(snd_func_refer) Unable to find definition 'cards.0.pcm.iec958.0:CARD=0,AES0=4,AES1=130,AES2=0,AES3=2'
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5728:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM spdif
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.modem
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.modem
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.phoneline
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.phoneline
+ALSA lib pcm_asym.c:105:(_snd_pcm_asym_open) capture slave is not defined
+ALSA lib pcm_dmix.c:1000:(snd_pcm_dmix_open) unable to open slave
+Cannot connect to server socket err = No such file or directory
+Cannot connect to server request channel
+jack server is not running or cannot be started
+JackShmReadWritePtr::~JackShmReadWritePtr - Init not done for -1, skipping unlock
+JackShmReadWritePtr::~JackShmReadWritePtr - Init not done for -1, skipping unlock
+
+Micrófono seleccionado: GENERAL WEBCAM: USB Audio (hw:2,0)
+
+CONDICION: NORMAL
+Por ensayo: 6 s de grabacion por defecto, palabra al comienzo y pausa de silencio al final.
+No se enviaran alertas de emergencia. Resultados guardados tras cada ensayo.
+
+==============================================================
+DISTANCIA: 0.5 METROS
+==============================================================
+Ponte en la marca de 0.5 m mirando hacia el micrófono. Pulsa Enter al estar listo...
+
+[0.5 m, 1/10] Di: 'ayuda'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): 'ayuda'
+  Frase exacta: SI | Accion: EMERGENCIA (CORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+[0.5 m, 2/10] Di: 'emergencia'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): 'emergencia'
+  Frase exacta: SI | Accion: EMERGENCIA (CORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+[0.5 m, 3/10] Di: 'socorro'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): 'socorro'
+  Frase exacta: SI | Accion: EMERGENCIA (CORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+[0.5 m, 4/10] Di: 'llamar'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): 'llamar'
+  Frase exacta: SI | Accion: EMERGENCIA (CORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+[0.5 m, 5/10] Di: 'auxilio'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): 'auxilio'
+  Frase exacta: SI | Accion: EMERGENCIA (CORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+[0.5 m, 6/10] Di: 'estoy bien'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): 'estoy bien'
+  Frase exacta: SI | Accion: CANCELAR (CORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+[0.5 m, 7/10] Di: 'falsa alarma'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): 'falsa alarma'
+  Frase exacta: SI | Accion: CANCELAR (CORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+[0.5 m, 8/10] Di: 'cancelar'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): 'cancelar'
+  Frase exacta: SI | Accion: CANCELAR (CORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+[0.5 m, 9/10] Di: 'detente'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): 'detente'
+  Frase exacta: SI | Accion: CANCELAR (CORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+[0.5 m, 10/10] Di: 'me equivoqué'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): 'me equivoqué'
+  Frase exacta: SI | Accion: CANCELAR (CORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+==============================================================
+DISTANCIA: 1 METROS
+==============================================================
+Ponte en la marca de 1 m mirando hacia el micrófono. Pulsa Enter al estar listo...
+
+[1 m, 1/10] Di: 'ayuda'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): 'ayuda'
+  Frase exacta: SI | Accion: EMERGENCIA (CORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+[1 m, 2/10] Di: 'emergencia'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): 'emergencia'
+  Frase exacta: SI | Accion: EMERGENCIA (CORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+[1 m, 3/10] Di: 'socorro'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): 'socorro'
+  Frase exacta: SI | Accion: EMERGENCIA (CORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+[1 m, 4/10] Di: 'llamar'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): 'llamar'
+  Frase exacta: SI | Accion: EMERGENCIA (CORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+[1 m, 5/10] Di: 'auxilio'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): 'auxilio'
+  Frase exacta: SI | Accion: EMERGENCIA (CORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+[1 m, 6/10] Di: 'estoy bien'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): 'estoy bien'
+  Frase exacta: SI | Accion: CANCELAR (CORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+[1 m, 7/10] Di: 'falsa alarma'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): 'falsa alarma'
+  Frase exacta: SI | Accion: CANCELAR (CORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+[1 m, 8/10] Di: 'cancelar'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): 'cancelar'
+  Frase exacta: SI | Accion: CANCELAR (CORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+[1 m, 9/10] Di: 'detente'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): 'detente'
+  Frase exacta: SI | Accion: CANCELAR (CORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+[1 m, 10/10] Di: 'me equivoqué'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): 'me equivoqué'
+  Frase exacta: SI | Accion: CANCELAR (CORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+==============================================================
+DISTANCIA: 3 METROS
+==============================================================
+Ponte en la marca de 3 m mirando hacia el micrófono. Pulsa Enter al estar listo...
+
+[3 m, 1/10] Di: 'ayuda'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): 'ayuda'
+  Frase exacta: SI | Accion: EMERGENCIA (CORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+[3 m, 2/10] Di: 'emergencia'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): 'emergencia'
+  Frase exacta: SI | Accion: EMERGENCIA (CORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+[3 m, 3/10] Di: 'socorro'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): 'socorro'
+  Frase exacta: SI | Accion: EMERGENCIA (CORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+[3 m, 4/10] Di: 'llamar'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): 'llama'
+  Frase exacta: NO | Accion: DESCONOCIDO (INCORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+[3 m, 5/10] Di: 'auxilio'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): 'auxilio'
+  Frase exacta: SI | Accion: EMERGENCIA (CORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+[3 m, 6/10] Di: 'estoy bien'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): 'estoy bien'
+  Frase exacta: SI | Accion: CANCELAR (CORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+[3 m, 7/10] Di: 'falsa alarma'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): 'falsa alarma'
+  Frase exacta: SI | Accion: CANCELAR (CORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+[3 m, 8/10] Di: 'cancelar'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): 'cancelar'
+  Frase exacta: SI | Accion: CANCELAR (CORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+[3 m, 9/10] Di: 'detente'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): 'detente'
+  Frase exacta: SI | Accion: CANCELAR (CORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+[3 m, 10/10] Di: 'me equivoqué'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): 'me equivoqué'
+  Frase exacta: SI | Accion: CANCELAR (CORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+==============================================================
+DISTANCIA: 5 METROS
+==============================================================
+Ponte en la marca de 5 m mirando hacia el micrófono. Pulsa Enter al estar listo...
+
+[5 m, 1/10] Di: 'ayuda'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): 'ayuda'
+  Frase exacta: SI | Accion: EMERGENCIA (CORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+[5 m, 2/10] Di: 'emergencia'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): 'emergencia'
+  Frase exacta: SI | Accion: EMERGENCIA (CORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+[5 m, 3/10] Di: 'socorro'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): 'socorro'
+  Frase exacta: SI | Accion: EMERGENCIA (CORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+[5 m, 4/10] Di: 'llamar'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): 'llamar'
+  Frase exacta: SI | Accion: EMERGENCIA (CORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+[5 m, 5/10] Di: 'auxilio'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): 'auxilio'
+  Frase exacta: SI | Accion: EMERGENCIA (CORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+[5 m, 6/10] Di: 'estoy bien'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): 'estoy bien'
+  Frase exacta: SI | Accion: CANCELAR (CORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+[5 m, 7/10] Di: 'falsa alarma'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): ''
+  Frase exacta: NO | Accion: DESCONOCIDO (INCORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+[5 m, 8/10] Di: 'cancelar'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): 'cancelar'
+  Frase exacta: SI | Accion: CANCELAR (CORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+[5 m, 9/10] Di: 'detente'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): 'eh'
+  Frase exacta: NO | Accion: DESCONOCIDO (INCORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+[5 m, 10/10] Di: 'me equivoqué'. Enter=grabar / q=salir: 
+3... 2... 1... ¡HABLA AHORA!
+  Vosk (en vivo): 'bello'
+  Frase exacta: NO | Accion: DESCONOCIDO (INCORRECTA)
+Enter=guardar ensayo / r=repetir SOLO por problema de grabación / q=salir: 
+
+40 pruebas registradas. Frases exactas: 36/40 (90.0 %)
+Acciones correctas: 36/40 (90.0 %)
+NOTA: El tiempo desde inicio de audio NO es latencia desde el fin del habla.
+Evidencias: evidences/vosk_rpi5/20261022_223844_normal

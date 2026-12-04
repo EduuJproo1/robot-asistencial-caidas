@@ -4,10 +4,15 @@ Sincronizado con DetectorConfig y FallDetector v6.
 """
 
 from pathlib import Path
+import sys
 import random
 import time
 import cv2
 import pandas as pd
+
+project_root = Path(__file__).resolve().parents[2]
+if str(project_root) not in sys.path:
+    sys.path.insert(0, str(project_root))
 
 from src.detector_config import DetectorConfig
 from src.fall_detector import FallDetector, FallState, Posture
@@ -15,7 +20,6 @@ from src.fall_detector import FallDetector, FallState, Posture
 
 def run_fall_audit(sample_size: int = 50, seed: int = 42):
     random.seed(seed)
-    project_root = Path(__file__).resolve().parent.parent
     fall_dir = Path(r"C:\Users\EduuJproo1\Documents\Fall_Detection_Proyectos\archive\Fall\Raw_Video")
 
     if not fall_dir.exists():
@@ -125,7 +129,12 @@ def run_fall_audit(sample_size: int = 50, seed: int = 42):
     print(f"Tiempo total:                     {elapsed:.1f} s")
     print("=" * 70 + "\n")
 
-    out_csv = project_root / "tests" / "audit_fall_sensitivity_report.csv"
+    out_csv = (
+        project_root
+        / "tests"
+        / "auditoria_sensibilidad"
+        / "audit_fall_sensitivity_report.csv"
+    )
     df_res.to_csv(out_csv, index=False)
     print(f"✅ Telemetría guardada en: {out_csv.resolve()}")
 

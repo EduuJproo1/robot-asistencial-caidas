@@ -5,9 +5,14 @@ Aplica muestreo pseudoaleatorio estratificado y filtrado de videos truncados.
 
 import random
 from pathlib import Path
+import sys
 import cv2
 import numpy as np
 import pandas as pd
+
+project_root = Path(__file__).resolve().parents[2]
+if str(project_root) not in sys.path:
+    sys.path.insert(0, str(project_root))
 
 from src.fall_detector import FallDetector
 
@@ -132,7 +137,7 @@ def calibrate_dataset(sample_size: int = 30, min_frames: int = 45, seed: int = 4
     print("-" * 70)
 
     # Guardar resultados en CSV para adjuntar al informe o graficar
-    output_csv = Path("calibration_dataset_metrics.csv")
+    output_csv = Path(__file__).resolve().parent / "calibration_dataset_metrics.csv"
     df_res.to_csv(output_csv, index=False)
     print(f"✅ Telemetría guardada en: {output_csv.resolve()}\n")
 

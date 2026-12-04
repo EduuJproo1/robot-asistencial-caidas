@@ -4,20 +4,24 @@ Evalúa la eficacia de la verificación geométrica y la FSM (RF3).
 """
 
 from pathlib import Path
+import sys
 import time
 import cv2
 import numpy as np
 import pandas as pd
+
+project_root = Path(__file__).resolve().parents[2]
+if str(project_root) not in sys.path:
+    sys.path.insert(0, str(project_root))
 
 from src.fall_detector import FallDetector, FallState
 
 
 def run_fp_audit():
     # 1. Rutas de archivos
-    project_root = Path(__file__).resolve().parent.parent
     csv_candidates = [
-        project_root / "tests" / "metricas_punpayut_dataset.csv",
-        project_root / "metricas_punpayut_dataset.csv"
+        project_root / "tests" / "auditoria_falsos_positivos" / "metricas_punpayut_dataset.csv",
+        project_root / "benchmarks" / "punpayut" / "metricas_punpayut_dataset.csv",
     ]
 
     csv_path = next((p for p in csv_candidates if p.exists()), None)
@@ -160,7 +164,12 @@ def run_fp_audit():
     print("=" * 70)
 
     # Guardar reporte
-    out_csv = project_root / "tests" / "audit_fp_report.csv"
+    out_csv = (
+        project_root
+        / "tests"
+        / "auditoria_falsos_positivos"
+        / "audit_fp_report.csv"
+    )
     df_out.to_csv(out_csv, index=False)
     print(f"✅ Reporte detallado guardado en: {out_csv.resolve()}\n")
 

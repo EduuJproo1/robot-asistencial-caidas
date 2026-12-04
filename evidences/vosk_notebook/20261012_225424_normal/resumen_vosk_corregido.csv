@@ -1,0 +1,6 @@
+distancia_m,n,frases_exactas,frases_exactas_pct,acciones_correctas_originales,acciones_correctas_originales_pct,acciones_correctas_corregidas,acciones_correctas_corregidas_pct
+0.5,10,10,100.00,9,90.00,10,100.00
+1,10,9,90.00,9,90.00,10,100.00
+3,10,9,90.00,8,80.00,9,90.00
+5,10,6,60.00,6,60.00,6,60.00
+TOTAL,40,34,85.00,32,80.00,35,87.50

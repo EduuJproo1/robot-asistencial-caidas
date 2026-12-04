@@ -301,7 +301,7 @@ def run_pipeline(
                 bot_token=os.getenv("TELEGRAM_BOT_TOKEN"),
                 chat_id=os.getenv("TELEGRAM_CHAT_ID"),
                 cooldown_sec=20.0,
-                evidence_dir="evidences",
+                evidence_dir="evidences/fotos_alertas",
             )
         if not vision_only:
             voice_mgr = VoiceManager(model_path="models/vosk-model-es")

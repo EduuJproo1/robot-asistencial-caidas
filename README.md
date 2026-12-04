@@ -1,130 +1,63 @@
-# Robot Móvil Asistente para Detección de Caídas
+# Robot móvil asistencial para detección de caídas
 
-Proyecto desarrollado como parte del Trabajo de Título de Ingeniería Civil en Informática.
+Prototipo que combina detección de caídas por cámara, solicitudes de ayuda por voz y alertas remotas. Incluye seguimiento visual de una persona y navegación opcional con sensores ultrasónicos y motores.
 
-El sistema busca servir como base para un robot móvil asistencial capaz de detectar caídas, generar alertas remotas y permitir solicitudes de ayuda mediante comandos de voz. La versión actual corresponde a la **Etapa 2: Diseño e Implementación Inicial**, por lo que el desarrollo se concentra principalmente en los módulos de software y su evaluación preliminar.
+## Requisitos
 
-## Funcionalidades actuales
+- Python 3 y una webcam.
+- Modelos en `models/`: `fall_detection_transformer.tflite`, `pose_landmarker_full.task` y `vosk-model-es/`.
+- Para alertas remotas: credenciales de un bot de Telegram.
+- Para navegación física: Raspberry Pi con sensores HC-SR04 y plataforma de motores compatible.
 
-- Estimación de pose mediante MediaPipe Pose.
-- Detección temporal de caídas mediante un modelo TFLite basado en el trabajo de [Punpayut](https://github.com/punpayut/Fall-Detection).
-- Verificación geométrica de postura.
-- Confirmación de eventos mediante una máquina de estados finita (FSM).
-- Suavizado temporal de métricas mediante EMA.
-- Estimación visual de orientación y distancia para futura navegación.
-- Generación de evidencias y alertas mediante Telegram.
-- Reconocimiento local de comandos de voz mediante Vosk.
-- Comandos de emergencia y cancelación por voz.
-
-## Estructura principal
-
-```text
-.
-├── main.py
-├── src/
-│   ├── fall_detector.py
-│   ├── detector_config.py
-│   ├── alert_manager.py
-│   └── voice_manager.py
-├── models/
-├── tests/
-├── evidences/
-└── requirements.txt
-```
-
-## Instalación
-
-Se recomienda utilizar un entorno virtual de Python.
+Instala las dependencias en un entorno virtual:
 
 ```bash
 python -m venv .venv
-```
-
-Activación en Windows:
-
-```bash
-.venv\Scripts\activate
-```
-
-Instalación de dependencias:
-
-```bash
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-## Modelos requeridos
+## Ejecución
 
-El proyecto requiere los siguientes modelos dentro del directorio `models/`:
+Modo normal con webcam (voz activa; Telegram cuando está configurado):
 
-```text
-models/
-├── fall_detection_transformer.tflite
-└── vosk-model-es/
+```bash
+python main.py
 ```
 
-El modelo TFLite utilizado corresponde a la arquitectura seleccionada a partir del repositorio de Punpayut.
+Solo visión, sin reconocimiento de voz ni Telegram:
 
-## Configuración de Telegram
+```bash
+python main.py --vision-only
+```
 
-Para habilitar las alertas remotas se debe crear un archivo `.env` en la raíz del proyecto:
+Visión y voz; para activar también Telegram, crea `.env` en la raíz:
 
 ```env
 TELEGRAM_BOT_TOKEN=...
 TELEGRAM_CHAT_ID=...
 ```
 
-El archivo `.env` no debe incorporarse al repositorio.
-
-## Ejecución
-
-Con webcam:
+Para analizar un video se puede indicar su ruta:
 
 ```bash
-python main.py --source 0
+python main.py --source ruta/al/video.mp4 --vision-only
 ```
 
-Con un archivo de video:
+## Navegación
+
+En Raspberry Pi, inicia con los motores simulados:
 
 ```bash
-python main.py --source ruta/al/video.mp4
+python main.py --navegacion
 ```
 
-Durante la ejecución:
+La navegación requiere webcam en vivo y se inicia en pausa. `A` activa el seguimiento, `P` lo pausa, `R` reinicia el detector y `Q` o `Esc` cierra el programa. Los motores reales requieren `--real` y no se mueven hasta activar con `A`:
 
-- `Q` o `ESC`: cerrar el programa.
-- `R`: reiniciar el estado del detector.
-
-## Comandos de voz
-
-Ejemplos de palabras reconocidas para solicitar asistencia:
-
-```text
-ayuda
-emergencia
-socorro
-llamar
-auxilio
+```bash
+python main.py --navegacion --real
 ```
 
-Ejemplos para cancelar una alerta:
+**Precaución:** antes de habilitar los motores reales, verifica el montaje, el cableado y el área de movimiento. La navegación usa sensores HC-SR04 frontales y traseros.
 
-```text
-estoy bien
-falsa alarma
-cancelar
-detente
-me equivoqué
-```
-
-## Estado actual
-
-La versión correspondiente a la Etapa 2 ha sido evaluada principalmente en un entorno de desarrollo sobre PC y videos previamente registrados.
-
-Como resultados preliminares:
-
-- se detectaron 46 de 50 videos de caída en una auditoría de sensibilidad;
-- se eliminaron 43 de 103 falsos positivos identificados previamente.
-
-Estas pruebas no representan todavía la validación final del prototipo.
-
-La integración con Raspberry Pi 5, motores, sensores de obstáculos y plataforma móvil física queda pendiente para las siguientes etapas del proyecto.
+Sin navegación, `R` reinicia el detector y `Q` o `Esc` cierra el programa. Los comandos de voz incluyen “ayuda” o “emergencia” para pedir asistencia y “cancelar” o “estoy bien” para cancelarla.

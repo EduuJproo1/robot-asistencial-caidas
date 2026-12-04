@@ -1,12 +1,19 @@
 # Benchmark Experimental de Algoritmos para Detección de Caídas
 
-Repositorio de pruebas cuantitativas y benchmark experimental de repositorios abiertos para la detección de caídas en tiempo real a partir de video. Este trabajo constituye la evidencia experimental para la selección del modelo de visión en el marco del **Trabajo de Título (INFO-1197)**: *Robot Móvil Asistente Autónomo para Detección de Caídas*.
+Repositorio de pruebas cuantitativas y benchmark experimental de repositorios abiertos para la detección de caídas en tiempo real a partir de video. Este trabajo constituye la evidencia experimental para la selección del modelo de visión en el marco del **Trabajo de Título (INFO-1197)**: *Desarrollo de un Prototipo de Robot Móvil Asistencial para la Detección de Caídas y Notificación de Emergencias en Adultos Mayores*.
 
 ---
 
 ## Objetivo
 
 Evaluar y comparar el desempeño computacional y métrico (Recall, Precision, F1-Score, FPS, Falsos Positivos y Falsos Negativos) de distintas arquitecturas y enfoques de visión computacional existentes sobre un dataset pareado común, con el fin de seleccionar la solución técnica más apta para operar en hardware embebido.
+
+---
+## Nota
+
+Esta carpeta contiene los scripts de evaluación y los resultados experimentales obtenidos durante la comparación de algoritmos de detección de caídas.
+
+Los scripts fueron desarrollados y ejecutados en los respectivos repositorios originales, utilizando sus propios entornos y dependencias. Se conservan como respaldo de la metodología experimental y pueden requerir ajustes de rutas y la instalación de las dependencias correspondientes para reproducir las evaluaciones.
 
 ---
 

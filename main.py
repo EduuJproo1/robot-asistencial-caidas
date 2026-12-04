@@ -11,6 +11,7 @@ import cv2
 from dotenv import load_dotenv
 import mediapipe as mp
 import numpy as np
+import re
 
 from src.fall_detector import FallDetector, FallState, Posture
 from src.alert_manager import AlertManager
@@ -253,6 +254,8 @@ def run_pipeline(
     rearmar_tras_emergencia = False
     recuperacion_solicitada = False
     alerta_encolada = False
+    pausa_por_voz = False
+    esperando_postura_para_rearme = False
     orden_actual = "DETENER"
     ultimo_envio = 0.0
     velocidad_giro_cmd = NIVEL_A_COMANDO[velocidad]
@@ -362,10 +365,33 @@ def run_pipeline(
             voice_cmd, voice_text = evento if evento is not None else (None, "")
 
             if voice_cmd == VoiceCommand.CANCELAR:
-                frase = VoiceManager._normalize_text(voice_text)
+                frase = " ".join(
+                    VoiceManager._normalize_text(voice_text).split()
+                )
 
+                # Aceptar comandos completos, incluso si se repiten.
+                comando_cancelacion = None
+
+                for kw in VoiceManager.KEYWORDS_CANCELACION:
+                    comando = VoiceManager._normalize_text(kw)
+
+                    if comando == "detente":
+                        continue
+
+                    patron = rf"{re.escape(comando)}(?: {re.escape(comando)})*"
+
+                    if re.fullmatch(patron, frase):
+                        comando_cancelacion = comando
+                        break
+
+                # 1. Pausar mediante comando de voz.
                 if "detente" in frase:
-                    # Orden de parada, no una confirmacion de recuperacion.
+                    pausa_por_voz = (
+                        pausa_por_voz
+                        or armado
+                        or rearmar_tras_emergencia
+                    )
+
                     armado = False
                     rearmar_tras_emergencia = False
                     recuperacion_solicitada = False
@@ -379,17 +405,97 @@ def run_pipeline(
 
                     print("[VOZ] Detente: navegacion en PAUSA.")
 
-                elif frase not in {
-                    VoiceManager._normalize_text(kw)
-                    for kw in VoiceManager.KEYWORDS_CANCELACION
-                    if kw != "detente"
-                }:
-                    print(f"[VOZ] Cancelacion no explicita ignorada: {voice_text!r}")
+                # 2. Rechazar cancelaciones no explicitas.
+                elif comando_cancelacion is None:
+                    print(
+                        f"[VOZ] Cancelacion no explicita ignorada: "
+                        f"{voice_text!r}"
+                    )
 
+                # 3. Descartar inmediatamente una falsa alarma visual.
+                elif comando_cancelacion == "falsa alarma" and (
+                    emergencia_caida_activa
+                    or (
+                        result is not None
+                        and result.state in (
+                            FallState.CONFIRMANDO,
+                            FallState.CAIDA_CONFIRMADA,
+                        )
+                    )
+                ):
+                    reactivar = (
+                        armado
+                        or rearmar_tras_emergencia
+                        or pausa_por_voz
+                    )
+
+                    if motor is not None:
+                        motor.detener()
+                        orden_actual = "DETENER"
+
+                    detector.reset()
+
+                    emergencia_voz_activa = False
+                    emergencia_caida_activa = False
+                    recuperacion_solicitada = False
+                    rearmar_tras_emergencia = False
+                    pausa_por_voz = False
+
+                    armado = bool(navegacion and reactivar)
+                    esperando_postura_para_rearme = True
+
+                    if control is not None:
+                        control.nueva_activacion()
+
+                    if alert_mgr is not None and alerta_encolada:
+                        msg_cancel = (
+                            "✅ *FALSA ALARMA DECLARADA POR VOZ*\n"
+                            "El usuario ha indicado que la deteccion "
+                            "corresponde a una falsa alarma.\n"
+                            "El detector ha sido reiniciado.\n"
+                            "Se recomienda verificar su estado."
+                        )
+
+                        alert_mgr._executor.submit(
+                            alert_mgr._send_telegram_worker,
+                            msg_cancel,
+                            None,
+                        )
+
+                    alerta_encolada = False
+
+                    print(
+                        "[VOZ] Falsa alarma: detector reiniciado "
+                        "y emergencia cancelada."
+                    )
+
+                # 4. Cancelacion normal de una emergencia.
                 elif emergencia_voz_activa or emergencia_caida_activa:
+                    rearmar_tras_emergencia = (
+                        rearmar_tras_emergencia or pausa_por_voz
+                    )
+
+                    pausa_por_voz = False
                     recuperacion_solicitada = True
 
-                    print("[VOZ] Cancelacion recibida; esperando recuperacion visual.")
+                    print(
+                        "[VOZ] Cancelacion recibida; "
+                        "esperando recuperacion visual."
+                    )
+
+                # 5. Reanudar una pausa realizada mediante voz.
+                elif pausa_por_voz:
+                    pausa_por_voz = False
+                    armado = bool(navegacion)
+
+                    if control is not None:
+                        control.nueva_activacion()
+
+                    if motor is not None:
+                        motor.detener()
+                        orden_actual = "DETENER"
+
+                    print("[VOZ] Navegacion REACTIVADA por voz.")
 
             elif voice_cmd == VoiceCommand.EMERGENCIA:
                 if not (emergencia_voz_activa or emergencia_caida_activa):
@@ -476,6 +582,23 @@ def run_pipeline(
 
                 print(f"[VOZ] Emergencia cancelada. Navegacion: {'ACTIVA' if armado else 'PAUSA'}.")
 
+            # Autorizar movimiento tras un reinicio forzado solo
+            # cuando exista nuevamente informacion visual suficiente.
+            if esperando_postura_para_rearme and (
+                result.state == FallState.NORMAL
+                and result.person_detected
+                and result.posture in (
+                    Posture.STANDING,
+                    Posture.SEATED_STABLE,
+                )
+                and not result.raw_fall_detected
+                and result.telemetry.is_target_valid
+                and torso_actual_valido(result, frame.shape[0])
+                and len(detector.feature_sequence)
+                    >= detector.cfg.feature_window_size
+            ):
+                esperando_postura_para_rearme = False
+
             # Dibujar HUD con el estado general de emergencia.
             annotated = draw_punpayut_landmarks(
                 frame.copy(), result.pose_landmarks
@@ -514,7 +637,9 @@ def run_pipeline(
                 orden, motivo = control.decidir(
                     ahora=now,
                     armado=armado and not (
-                        emergencia_voz_activa or emergencia_caida_activa
+                        emergencia_voz_activa
+                        or emergencia_caida_activa
+                        or esperando_postura_para_rearme
                     ),
                     persona_valida=nav.is_target_valid,
                     angulo=angulo,
@@ -553,12 +678,17 @@ def run_pipeline(
                     ultimo_envio = now
 
                 # HUD de navegacion independiente del HUD del detector.
+                estado_nav_hud = (
+                    "PAUSA SEGURIDAD"
+                    if armado and esperando_postura_para_rearme
+                    else "ACTIVO" if armado else "PAUSA"
+                )
                 cv2.rectangle(display_frame, (0, 76),
                               (min(display_frame.shape[1] - 1, 1240), 151),
                               (20, 22, 25), -1)
                 cv2.putText(
                     display_frame,
-                    f"{'ACTIVO' if armado else 'PAUSA'} | {orden} | {motivo}"[:110],
+                    f"{estado_nav_hud} | {orden} | {motivo}"[:110],
                     (12, 103), cv2.FONT_HERSHEY_SIMPLEX, 0.53,
                     (220, 255, 230), 1, cv2.LINE_AA,
                 )
@@ -593,6 +723,8 @@ def run_pipeline(
                 recuperacion_solicitada = False
                 rearmar_tras_emergencia = False
                 alerta_encolada = False
+                pausa_por_voz = False
+                esperando_postura_para_rearme = False
                 armado = False
 
                 if control is not None:
@@ -607,6 +739,7 @@ def run_pipeline(
                 armado = False
                 rearmar_tras_emergencia = False
                 recuperacion_solicitada = False
+                pausa_por_voz = False
 
                 control.reiniciar()
                 motor.detener()
@@ -622,6 +755,8 @@ def run_pipeline(
 
                 else:
                     armado = True
+                    pausa_por_voz = False
+
                     control.nueva_activacion()
                     motor.detener()
                     orden_actual = "DETENER"
